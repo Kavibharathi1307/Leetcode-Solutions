@@ -1,0 +1,10 @@
+class Solution {
+    public String replaceDigits(String s) {
+        char [] arr=s.toCharArray();
+        for(int i=1;i<s.length();i+=2){
+                char result=(char)(arr[i-1]+(arr[i]-'0'));
+                arr[i]=result;
+        }
+        return new String(arr);
+    }
+}
