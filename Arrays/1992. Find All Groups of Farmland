@@ -1,0 +1,48 @@
+class Solution {
+    public int[][] findFarmland(int[][] land) {
+
+        int m = land.length;
+        int n = land[0].length;
+
+        int[][] result = new int[m * n][4];
+        int count = 0;
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+
+                if (land[i][j] == 1) {
+
+                    int r1 = i;
+                    int c1 = j;
+
+                    int r2 = i;
+                    int c2 = j;
+
+                    while (r2 + 1 < m && land[r2 + 1][j] == 1) {
+                        r2++;
+                    }
+
+                    while (c2 + 1 < n && land[i][c2 + 1] == 1) {
+                        c2++;
+                    }
+
+                    result[count][0] = r1;
+                    result[count][1] = c1;
+                    result[count][2] = r2;
+                    result[count][3] = c2;
+
+                    count++;
+
+                    // Mark this group as visited
+                    for (int x = r1; x <= r2; x++) {
+                        for (int y = c1; y <= c2; y++) {
+                            land[x][y] = 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        return java.util.Arrays.copyOf(result, count);
+    }
+}
